@@ -9,7 +9,7 @@ $total_price = 0;
 $total_unit  = 0;
 
 if (empty($_SESSION['cart'])) {
-    flash('info', 'Your cart is empty!');
+    temp('info', 'Your cart is empty!');
     redirect('../cart.php');
 }
 
@@ -121,22 +121,22 @@ if (is_post() && isset($_POST['checkout'])) {
 
         } catch (Exception $e) {
             $_db->rollBack();
-            flash('error', 'Order failed, please try again.');
+            temp('info', 'Order failed, please try again.');
             error_log("Checkout error: " . $e->getMessage());
         }
     } else {
-        flash('error', 'Please correct the errors below');
+        temp('info', 'Please correct the errors below');
     }
 }
 ?>
 
 <div class="container">
 
-    <?php if ($msg = flash('success')): ?>
+    <?php if ($msg = temp('success')): ?>
         <div class="alert success"><?= $msg ?></div>
-    <?php elseif ($msg = flash('error')): ?>
+    <?php elseif ($msg = temp('info')): ?>
         <div class="alert error"><?= $msg ?></div>
-    <?php elseif ($msg = flash('info')): ?>
+    <?php elseif ($msg = temp('info')): ?>
         <div class="alert info"><?= $msg ?></div>
     <?php endif; ?>
 

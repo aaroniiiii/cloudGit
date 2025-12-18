@@ -37,18 +37,7 @@
             text-decoration: underline;
         }
 
-        #info {
-            position: fixed;
-            top: 80px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(0, 150, 0, 0.9);
-            color: white;
-            padding: 10px 20px;
-            border-radius: 8px;
-            z-index: 1000;
-            display: none;
-        }
+       
     </style>
 </head>
 <body>
@@ -60,7 +49,7 @@
             <?php if ($_user): ?>
                 <span class="user-info"><?= htmlspecialchars($_user->name) ?></span>
             <?php else: ?>
-                <a href="login.php" class="login-link">Login</a>
+                <a href="../login.php" class="login-link">Login</a>
             <?php endif; ?>
         </div>
     </header>

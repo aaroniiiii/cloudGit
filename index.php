@@ -103,12 +103,14 @@ document.querySelectorAll('.menu-item').forEach(item => {
     let qtyInput = item.querySelector('input[name="qty"]');
     let btnPlus = item.querySelector('.qty-plus');
     let btnMinus = item.querySelector('.qty-minus');
-    // Ensure default value is 1
-    if (!qtyInput.value) qtyInput.value = 1;
+
+    qtyInput.value = 1;
+
     btnPlus.addEventListener('click', () => {
         let current = parseInt(qtyInput.value, 10) || 1;
         if (current < 100) qtyInput.value = current + 1;
     });
+
     btnMinus.addEventListener('click', () => {
         let current = parseInt(qtyInput.value, 10) || 1;
         if (current > 1) qtyInput.value = current - 1;
